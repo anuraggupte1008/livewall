@@ -1,0 +1,28 @@
+workflows:
+  android-apk:
+    name: Dharmik Live Wallpaper - Android APK
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      groups:
+        - keystore_creds # optional: only needed once you add real signing
+    scripts:
+      - name: Get Flutter packages
+        script: |
+          flutter packages pub get
+
+      - name: Build APK (debug-signed release build)
+        script: |
+          flutter build apk --release
+
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com   # <-- replace with your email
+        notify:
+          success: true
+          failure: true
